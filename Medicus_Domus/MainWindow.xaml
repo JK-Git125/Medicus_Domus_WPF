@@ -1,0 +1,289 @@
+﻿<Window x:Class="Medicus_Domus.Abrechnung.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MedicDomus AG – Abrechnungssystem (Innere Medizin, Wiesau)"
+        Height="720" Width="1150" MinHeight="600" MinWidth="950"
+        Background="#F4F6F9" WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Kopfzeile -->
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Background="#1E3A5F" Padding="16,0">
+            <DockPanel LastChildFill="False">
+                <TextBlock Text="MedicDomus AG – Praxis- &amp; Abrechnungssystem"
+                           Foreground="White" FontSize="17" FontWeight="SemiBold"
+                           VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Right">
+                    <TextBlock Text="Standort: Wiesau, Max-Plank-Str. 99"
+                               Foreground="#D0DFEE" FontSize="12" Margin="0,0,20,0" VerticalAlignment="Center"/>
+                    <Border Background="#2D5485" CornerRadius="4" Padding="10,4">
+                        <TextBlock x:Name="txtAktiveRolle" Text="Rolle: MFA / Arzt / Admin"
+                                   Foreground="White" FontSize="12" FontWeight="Medium"/>
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Linke Navigation -->
+        <Border Grid.Row="1" Grid.Column="0" Background="#FFFFFF" BorderBrush="#DCE2EA" BorderThickness="0,0,1,0" Padding="12">
+            <StackPanel x:Name="navPanel">
+                <TextBlock Text="BEREICHE" FontSize="11" FontWeight="Bold" Foreground="#6C7A89" Margin="6,4,6,10"/>
+
+                <Button x:Name="btnNavPatienten" Content="Patienten &amp; Suche"
+                        Height="40" Margin="0,0,0,6" HorizontalContentAlignment="Left" Padding="12,0"
+                        Click="NavButton_Click"/>
+                <Button x:Name="btnNavLeistungen" Content="Leistungen &amp; Doku"
+                        Height="40" Margin="0,0,0,6" HorizontalContentAlignment="Left" Padding="12,0"
+                        Click="NavButton_Click"/>
+                <Button x:Name="btnNavAbrechnung" Content="Abrechnung &amp; Rechnungen"
+                        Height="40" Margin="0,0,0,6" HorizontalContentAlignment="Left" Padding="12,0"
+                        Click="NavButton_Click"/>
+                <Button x:Name="btnNavAdmin" Content="Ärzte, Rollen &amp; Admin"
+                        Height="40" Margin="0,0,0,16" HorizontalContentAlignment="Left" Padding="12,0"
+                        Click="NavButton_Click"/>
+
+                <Separator Margin="0,4,0,12"/>
+                <TextBlock Text="Hinweis" FontWeight="SemiBold" Foreground="#2C3E50" Margin="4,0,0,4"/>
+                <TextBlock Text="Getrennte Erfassung von Kassen- und nicht abrechenbaren Leistungen."
+                           TextWrapping="Wrap" FontSize="12" Foreground="#5D6D7E"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Hauptarbeitsbereich mit Tabs -->
+        <TabControl x:Name="mainTabControl" Grid.Row="1" Grid.Column="1" Margin="14" Background="Transparent" BorderThickness="0">
+
+            <!-- TAB 1: Patienten & Suche -->
+            <TabItem Header="Patienten &amp; Suche" Visibility="Collapsed">
+                <Grid Margin="4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="White" CornerRadius="6" Padding="14" Margin="0,0,0,12" BorderBrush="#DCE2EA" BorderThickness="1">
+                        <DockPanel>
+                            <TextBlock Text="Patientensuche:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                            <Button x:Name="btnSucheZuruecksetzen" Content="Zurücksetzen" DockPanel.Dock="Right" Padding="12,6" Margin="8,0,0,0"/>
+                            <TextBox x:Name="txtSuchePatient" Height="30" VerticalContentAlignment="Center" Padding="8,0"/>
+                        </DockPanel>
+                    </Border>
+
+                    <DataGrid x:Name="dgvPatienten" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                              Background="White" BorderBrush="#DCE2EA" BorderThickness="1" RowHeight="30"
+                              SelectionChanged="dgvPatienten_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Patient-Nr." Binding="{Binding PatientNr}" Width="110"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200"/>
+                            <DataGridTextColumn Header="Anschrift" Binding="{Binding Anschrift}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" Background="White" CornerRadius="6" Padding="14" Margin="0,12,0,0" BorderBrush="#DCE2EA" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="36"/>
+                                <RowDefinition Height="36"/>
+                                <RowDefinition Height="42"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Patient-Nr.:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtPatNr" Grid.Row="0" Grid.Column="1" Margin="0,4,16,4" VerticalContentAlignment="Center"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="Name:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtPatName" Grid.Row="0" Grid.Column="3" Margin="0,4,0,4" VerticalContentAlignment="Center"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Anschrift:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtPatAnschrift" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,4,0,4" VerticalContentAlignment="Center"/>
+
+                            <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                <Button x:Name="btnPatNeu" Content="Neu" Width="90" Margin="0,0,8,0" Click="btnPatNeu_Click"/>
+                                <Button x:Name="btnPatSpeichern" Content="Speichern" Width="110" Click="btnPatSpeichern_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 2: Leistungen & Dokumentation -->
+            <TabItem Header="Leistungen &amp; Doku" Visibility="Collapsed">
+                <Grid Margin="4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="White" CornerRadius="6" Padding="14" Margin="0,0,0,12" BorderBrush="#DCE2EA" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="115"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="115"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="36"/>
+                                <RowDefinition Height="36"/>
+                                <RowDefinition Height="36"/>
+                                <RowDefinition Height="36"/>
+                                <RowDefinition Height="44"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Patient:" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="cmbLeistungPatient" Grid.Row="0" Grid.Column="1" Margin="0,4,16,4"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="Datum:" VerticalAlignment="Center"/>
+                            <DatePicker x:Name="dpLeistungDatum" Grid.Row="0" Grid.Column="3" Margin="0,4,0,4"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Arzt:" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="cmbLeistungArzt" Grid.Row="1" Grid.Column="1" Margin="0,4,16,4"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="Abrechnung:" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Row="1" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                <RadioButton x:Name="rbKasse" Content="Krankenkasse zahlt" IsChecked="True" Margin="0,0,14,0" Checked="Abrechnungsart_Changed"/>
+                                <RadioButton x:Name="rbNichtKasse" Content="Kasse zahlt nicht" Checked="Abrechnungsart_Changed"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Leistung-Nr.:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtLeistungNr" Grid.Row="2" Grid.Column="1" Margin="0,4,16,4" VerticalContentAlignment="Center"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="Bezeichnung:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtLeistungBezeichnung" Grid.Row="2" Grid.Column="3" Margin="0,4,0,4" VerticalContentAlignment="Center"/>
+
+                            <TextBlock x:Name="lblBetragTyp" Grid.Row="3" Grid.Column="0" Text="Preis (€):" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtPreisOderTagespreis" Grid.Row="3" Grid.Column="1" Margin="0,4,16,4" VerticalContentAlignment="Center"/>
+
+                            <TextBlock x:Name="lblArztFaktor" Grid.Row="3" Grid.Column="2" Text="Arzt-Faktor:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtArztFaktor" Grid.Row="3" Grid.Column="3" Margin="0,4,0,4" VerticalContentAlignment="Center"/>
+
+                            <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                <Button x:Name="btnBefundAnhaengen" Content="Befund / Anhang zuordnen" Padding="12,6" Margin="0,0,10,0" Click="btnBefundAnhaengen_Click"/>
+                                <Button x:Name="btnLeistungHinzufuegen" Content="Leistung dokumentieren" Padding="14,6" Click="btnLeistungHinzufuegen_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <DataGrid x:Name="dgvLeistungen" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                              Background="White" BorderBrush="#DCE2EA" BorderThickness="1" RowHeight="30">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Patient" Binding="{Binding PatientName}" Width="150"/>
+                            <DataGridTextColumn Header="Datum" Binding="{Binding Datum, StringFormat=dd.MM.yyyy}" Width="105"/>
+                            <DataGridTextColumn Header="Nr." Binding="{Binding LeistungNr}" Width="75"/>
+                            <DataGridTextColumn Header="Bezeichnung" Binding="{Binding Bezeichnung}" Width="*"/>
+                            <DataGridTextColumn Header="Arzt" Binding="{Binding ArztName}" Width="110"/>
+                            <DataGridTextColumn Header="Faktor" Binding="{Binding ArztFaktor}" Width="75"/>
+                            <DataGridTextColumn Header="Betrag (€)" Binding="{Binding GesamtBetrag, StringFormat=N2}" Width="105"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 3: Abrechnung -->
+            <TabItem Header="Abrechnung &amp; Rechnungen" Visibility="Collapsed">
+                <Grid Margin="4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="White" CornerRadius="6" Padding="12" Margin="0,0,0,10" BorderBrush="#DCE2EA" BorderThickness="1">
+                        <DockPanel>
+                            <TextBlock Text="Patient für Abrechnung auswählen:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                            <ComboBox x:Name="cmbAbrechnungPatient" Width="280" SelectionChanged="cmbAbrechnungPatient_SelectionChanged"/>
+                        </DockPanel>
+                    </Border>
+
+                    <GroupBox Grid.Row="1" Header="Abrechenbare Leistungen (Krankenkasse zahlt)" Margin="0,0,0,8" Background="White">
+                        <DataGrid x:Name="dgvKassenLeistungen" AutoGenerateColumns="False" IsReadOnly="True"/>
+                    </GroupBox>
+
+                    <GroupBox Grid.Row="2" Header="Nicht abrechenbare Zusatzleistungen (Krankenkasse zahlt nicht)" Margin="0,0,0,10" Background="White">
+                        <DataGrid x:Name="dgvPrivatLeistungen" AutoGenerateColumns="False" IsReadOnly="True"/>
+                    </GroupBox>
+
+                    <Border Grid.Row="3" Background="White" CornerRadius="6" Padding="14" BorderBrush="#DCE2EA" BorderThickness="1">
+                        <DockPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock x:Name="lblSummeKasse" Text="Summe Kasse: 0,00 €" FontWeight="SemiBold" Margin="0,0,24,0"/>
+                                <TextBlock x:Name="lblSummePrivat" Text="Summe Patient (Privat): 0,00 €" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                                <Button x:Name="btnRechnungKasse" Content="Rechnung an Krankenkasse" Padding="12,6" Margin="0,0,10,0" Click="btnRechnungKasse_Click"/>
+                                <Button x:Name="btnRechnungPatient" Content="Rechnung an Patient" Padding="12,6" Click="btnRechnungPatient_Click"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 4: Ärzte & Admin -->
+            <TabItem Header="Ärzte, Rollen &amp; Admin" Visibility="Collapsed">
+                <Grid Margin="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <DataGrid x:Name="dgvAerzte" Grid.Column="0" Margin="0,0,12,0" AutoGenerateColumns="False" IsReadOnly="True"
+                              Background="White" BorderBrush="#DCE2EA" BorderThickness="1" RowHeight="30">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Arzt-Nr." Binding="{Binding ArztNr}" Width="90"/>
+                            <DataGridTextColumn Header="Arzt Name" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Faktor" Binding="{Binding Faktor, StringFormat=0.0}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Column="1" Background="White" CornerRadius="6" Padding="14" BorderBrush="#DCE2EA" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Stammdaten &amp; Benutzerrolle" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Arzt-Nr.:" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtArztNr" Height="28" Margin="0,0,0,10"/>
+
+                            <TextBlock Text="Name:" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtArztName" Height="28" Margin="0,0,0,10"/>
+
+                            <TextBlock Text="Arzt-Faktor:" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtArztFaktorAdmin" Height="28" Margin="0,0,0,10"/>
+
+                            <TextBlock Text="Benutzerrolle:" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="cmbBenutzerRolle" Height="28" Margin="0,0,0,16">
+                                <ComboBoxItem Content="MFA / Praxispersonal"/>
+                                <ComboBoxItem Content="Arzt"/>
+                                <ComboBoxItem Content="Administrator / Verwaltung"/>
+                            </ComboBox>
+
+                            <Button x:Name="btnAdminSpeichern" Content="Änderungen speichern" Padding="12,8" Click="btnAdminSpeichern_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- Statusleiste -->
+        <StatusBar Grid.Row="2" Grid.ColumnSpan="2" Background="#E9EEF4">
+            <StatusBarItem>
+                <TextBlock x:Name="txtStatus" Text="Bereit – Datenschutzbestimmungen aktiv" Foreground="#34495E" FontSize="12"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
